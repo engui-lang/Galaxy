@@ -1,40 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Solar System - Earth</title>
     <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-    <div class="site-header">
-        <a href="">SOLAR SYSTEM</a>
-        <div class="menu">
+    <header class="site-header">
+        <a class="logo" href="./index.html">SOLAR SYSTEM</a>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu"
+            aria-controls="primary-menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="menu" id="primary-menu" aria-label="Main navigation">
             <a href="./mercury.html">Mercury</a>
             <a href="./venus.html">Venus</a>
-            <a href="./index.html">Earth</a>
+            <a href="./index.html" aria-current="page">Earth</a>
             <a href="./mars.html">Mars</a>
             <a href="./jupiter.html">Jupiter</a>
-            <a href="">Saturn</a>
-            <a href="">Uranus</a>
-            <a href="">Neptune</a>
-        </div>
-    </div>
-    <div class="hero">
+            <a href="./saturn.html">Saturn</a>
+            <a href="./uranus.html">Uranus</a>
+            <a href="./neptune.html">Neptune</a>
+        </nav>
+    </header>
+
+    <main class="hero">
         <div class="planet-info">
             <h1>EARTH</h1>
             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repudiandae adipisci reprehenderit ab.</p>
             <div class="facts">
-                <p>Diameter</p><span>12.742km</span>
-                <p>Orbital Period</p><span>365days</span>
+                <p>Diameter</p><span>12.742 km</span>
+                <p>Orbital Period</p><span>365 days</span>
             </div>
-
         </div>
-        <img src="./img/earth.png" alt="">
-    </div>
+        <img src="./img/earth.png" alt="Planet Earth">
+    </main>
 
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+            menu.classList.toggle("is-open", !isOpen);
+        });
+
+        menu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+            });
+        });
+    </script>
 </body>
-
 </html>

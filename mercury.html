@@ -9,19 +9,25 @@
 </head>
 
 <body>
-    <div class="site-header">
-        <a href="">Solar system</a>
-        <div class="menu">
+    <header class="site-header">
+        <a class="logo" href="./index.html">SOLAR SYSTEM</a>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-menu"
+            aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="menu" id="primary-menu" aria-label="Main navigation">
             <a href="./mercury.html">Mercury</a>
             <a href="./venus.html">Venus</a>
-            <a href="./index.html">Earth</a>
+            <a href="./index.html" aria-current="page">Earth</a>
             <a href="./mars.html">Mars</a>
             <a href="./jupiter.html">Jupiter</a>
             <a href="./saturn.html">Saturn</a>
-            <a href="./Uranus.html">Uranus</a>
+            <a href="./uranus.html">Uranus</a>
             <a href="./neptune.html">Neptune</a>
-        </div>
-    </div>
+        </nav>
+    </header>
     <div class="hero">
         <div class="planet-info">
             <h1>Mercury</h1>
@@ -35,6 +41,25 @@
         <img src="./img/mercury-planet.png" alt="">
     </div>
 
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+            menu.classList.toggle("is-open", !isOpen);
+        });
+
+        menu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+            });
+        });
+    </script>
 </body>
 
 </html>
