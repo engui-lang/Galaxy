@@ -1,0 +1,34 @@
+body{ 
+    background-image: url(./img/galaxy-background.jpg);
+}
+.site-header {
+    display: flex;
+    justify-content: space-between
+;
+gap: 55px;
+padding: 24px 6%;
+
+}
+.menu a {
+    color: aliceblue;
+    text-decoration: none 
+}
+.menu {
+   display: flex;
+   gap: 20px;
+   text-decoration: none;
+}
+.site-header a {
+    color: aliceblue;
+    text-decoration: none;
+}
+.menu a :hover {
+    color: rgb(245, 245, 245);
+}
+.hero {
+    display: flex;
+    color: antiquewhite;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
